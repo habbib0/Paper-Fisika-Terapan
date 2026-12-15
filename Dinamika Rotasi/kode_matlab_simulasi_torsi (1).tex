@@ -1,0 +1,77 @@
+
+%% SIMULASI TORSI PADA KUNCI
+% Rumus: torsi = r * F * sin(theta)
+% Cara pakai: buka file ini di MATLAB, lalu klik Run (atau ketik simulasi_torsi di Command Window)
+
+clc; clear; close all;
+
+% Fungsi torsi (r dalam meter, F dalam Newton, theta dalam derajat)
+torsi = @(r, F, theta) r .* F .* sind(theta);
+
+%% ===== DATA SIMULASI =====
+% Simulasi 1: variasi panjang kunci (gaya tetap 20 N, sudut 90 derajat)
+panjang_cm = [5 10 15 20 25 30 35 40];
+panjang_m  = panjang_cm / 100;
+gaya_tetap = 20;
+
+% Simulasi 2: variasi besar gaya (panjang kunci tetap 0,20 m, sudut 90 derajat)
+panjang_tetap = 0.20;
+daftar_gaya   = [5 10 15 20 25 30 35 40];
+
+% Simulasi 3 (opsional): variasi sudut (r = 0,20 m, F = 20 N)
+daftar_sudut = [20 25 30 35 40 45 50 55 60 65 70 75 80 85 90];
+
+%% ===== SIMULASI 1 =====
+torsi1 = torsi(panjang_m, gaya_tetap, 90);
+
+fprintf('\n=== SIMULASI 1: Variasi Panjang Kunci (Gaya = 20 N) ===\n');
+fprintf('%-4s %14s %14s %10s %12s\n', 'No', 'Panjang (cm)', 'Panjang (m)', 'Gaya (N)', 'Torsi (Nm)');
+for i = 1:length(panjang_cm)
+    fprintf('%-4d %14d %14.2f %10d %12.2f\n', i, panjang_cm(i), panjang_m(i), gaya_tetap, torsi1(i));
+end
+
+%% ===== SIMULASI 2 =====
+torsi2 = torsi(panjang_tetap, daftar_gaya, 90);
+
+fprintf('\n=== SIMULASI 2: Variasi Besar Gaya (Panjang Kunci = 0,20 m) ===\n');
+fprintf('%-4s %14s %10s %12s\n', 'No', 'Panjang (m)', 'Gaya (N)', 'Torsi (Nm)');
+for i = 1:length(daftar_gaya)
+    fprintf('%-4d %14.2f %10d %12.2f\n', i, panjang_tetap, daftar_gaya(i), torsi2(i));
+end
+
+%% ===== SIMULASI 3 =====
+torsi3 = torsi(panjang_tetap, gaya_tetap, daftar_sudut);
+
+fprintf('\n=== SIMULASI 3: Variasi Sudut Gaya (r = 0,20 m, F = 20 N) ===\n');
+fprintf('%-4s %14s %10s %8s %12s\n', 'No', 'Panjang (m)', 'Gaya (N)', 'Sudut', 'Torsi (Nm)');
+for i = 1:length(daftar_sudut)
+    fprintf('%-4d %14.2f %10d %7d%s %12.2f\n', i, panjang_tetap, gaya_tetap, daftar_sudut(i), char(176), torsi3(i));
+end
+
+%% ===== GRAFIK =====
+figure('Name', 'Simulasi Torsi', 'Position', [100 100 1200 400]);
+
+subplot(1, 3, 1);
+plot(panjang_cm, torsi1, '-o', 'LineWidth', 1.5, 'MarkerFaceColor', 'b');
+grid on;
+title('Torsi vs Panjang Kunci (F = 20 N)');
+xlabel('Panjang kunci (cm)');
+ylabel('Torsi (Nm)');
+
+subplot(1, 3, 2);
+plot(daftar_gaya, torsi2, '-s', 'LineWidth', 1.5, 'Color', [0 0.6 0], 'MarkerFaceColor', [0 0.6 0]);
+grid on;
+title('Torsi vs Besar Gaya (r = 0,20 m)');
+xlabel('Gaya (N)');
+ylabel('Torsi (Nm)');
+
+subplot(1, 3, 3);
+plot(daftar_sudut, torsi3, '-^', 'LineWidth', 1.5, 'Color', 'r', 'MarkerFaceColor', 'r');
+grid on;
+title('Torsi vs Sudut Gaya (r = 0,20 m, F = 20 N)');
+xlabel('Sudut (derajat)');
+ylabel('Torsi (Nm)');
+
+saveas(gcf, 'grafik_torsi_matlab.png');
+fprintf('\nGrafik disimpan sebagai grafik_torsi_matlab.png\n');
+

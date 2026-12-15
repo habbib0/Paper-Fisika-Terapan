@@ -1,2 +1,2 @@
-# Papar-Fisika-Terapan
+# Paper-Fisika-Terapan
 kumpulan simulasi fister

@@ -1,2 +1,2 @@
-# fister-mantap
+# Papar-Fisika-Terapan
 kumpulan simulasi fister
